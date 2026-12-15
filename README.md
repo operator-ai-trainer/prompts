@@ -37,4 +37,4 @@ The prompts are written in English and work in any language: the trainer answers
 
 ## License
 
-The prompts are free to use, copy and adapt (CC BY 4.0). Credit: «Оператор», S. Makhlyankin.
+Free to use, copy, share and adapt for non-commercial purposes, with credit: «Оператор», S. Makhlyankin. Selling the prompts or building them into paid products is not allowed. License: [CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) — see [LICENSE](LICENSE).
