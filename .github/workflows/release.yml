@@ -1,0 +1,33 @@
+name: Release prompt files
+
+# Every change to the prompt files publishes them as release assets, so the
+# links .../releases/latest/download/<file> always serve the current version.
+on:
+  push:
+    branches: [main]
+    paths: ["files/**", "VERSION"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build ZIP
+        run: cd files && zip -q ../operator-prompts.zip *.md *.txt
+      - name: Create or update the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(cat VERSION)"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" files/*.md files/*.txt operator-prompts.zip --clobber
+          else
+            gh release create "$TAG" files/*.md files/*.txt operator-prompts.zip \
+              --target "$GITHUB_SHA" --latest \
+              --title "Prompts $TAG" \
+              --notes "Prompts for the AI trainer from the book «Оператор». Draft, not yet tested. Links of the form releases/latest/download/<file> stay the same in later versions."
+          fi
