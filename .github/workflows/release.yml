@@ -24,10 +24,10 @@ jobs:
         run: |
           TAG="v$(cat VERSION)"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            gh release upload "$TAG" files/*.md files/*.txt operator-prompts.zip --clobber
+            gh release upload "$TAG" files/*.md files/*.txt files/prompts.json operator-prompts.zip --clobber
           else
-            gh release create "$TAG" files/*.md files/*.txt operator-prompts.zip \
+            gh release create "$TAG" files/*.md files/*.txt files/prompts.json operator-prompts.zip \
               --target "$GITHUB_SHA" --latest \
               --title "Prompts $TAG" \
-              --notes "Prompts for the AI trainer from the book «Оператор». Draft, not yet tested. Links of the form releases/latest/download/<file> stay the same in later versions."
+              --notes "Prompts for the AI trainer from the book «Оператор». Short-tested (v4). Links of the form releases/latest/download/<file> stay the same in later versions."
           fi
