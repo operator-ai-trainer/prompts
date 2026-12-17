@@ -2,7 +2,7 @@
 
 Prompts for the AI trainer from the book «Оператор» (series «Системология»), by S. Makhlyankin.
 
-**Status:** Draft v0 — not yet tested. The text may change after testing; the download links stay the same.
+**Version:** v4. **Status:** checked in short test runs, December 2026 (Claude Sonnet and Haiku): answer format, no invented errors, resistance to pressure, symmetry, emergency exit. Other models are not checked yet. The instrument makes mistakes; check facts outside it. The text may change; the download links stay the same.
 
 **Download everything:** [ZIP](https://github.com/operator-ai-trainer/prompts/releases/latest/download/operator-prompts.zip) · [all in one .txt](https://github.com/operator-ai-trainer/prompts/releases/latest/download/00-all-prompts.txt) · [all in one .md](https://github.com/operator-ai-trainer/prompts/releases/latest/download/00-all-prompts.md)
 
@@ -34,6 +34,8 @@ The links start the download right away. A page with the same buttons: https://o
 8. If you are really in a bad way, the trainer will drop the review and speak to you directly. That is by design: turn to people and professionals.
 
 The prompts are written in English and work in any language: the trainer answers in the language you write in.
+
+**For app builders:** [prompts.json](https://github.com/operator-ai-trainer/prompts/releases/latest/download/prompts.json) holds the base layer and every mode as plain, unwrapped strings. Concatenate `base` + blank line + `mode`. The license below applies.
 
 ## License
 
